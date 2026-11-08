@@ -1,0 +1,9 @@
+# Backup archives
+backups/*.tar.gz
+
+# Log files
+*.log
+logs/
+
+# Temporary editor backup
+backup.sh.save
