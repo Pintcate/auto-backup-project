@@ -1,5 +1,3 @@
-# Auto Backup Project — `backup.sh`
-
 ## 1. Project Overview
 
 Auto Backup is a Linux Bash automation project that creates compressed backups of project files, verifies backup integrity, records backup activities, and removes old backup archives.
@@ -21,14 +19,11 @@ The project demonstrates practical Linux system administration and DevOps skills
 auto-backup-project/
 ├── backup.sh
 ├── README.md
-├── backup.log
-├── backup.sh.save
 ├── source-folder/
 │   ├── rules.txt
 │   └── viewers.txt
 ├── backups/
-│   ├── backup-YYYY-MM-DD_HH-MM-SS.tar.gz
-│   └── backup.log
+│   └── backup-YYYY-MM-DD_HH-MM-SS.tar.gz
 └── logs/
     └── backup.log
 ```
@@ -61,9 +56,6 @@ The script uses TAR and GZIP compression to package project files into `.tar.gz`
 ### Logging
 Backup activities are recorded in:
 
-`logs/backup.log`
-
-The log records backup starts, successful creation, integrity checks, cleanup activities, and errors.
 
 ### Backup Integrity Verification
 After creating an archive, the script runs:
@@ -139,17 +131,15 @@ The project was tested for:
 
 The simulated failure test confirmed that the script returned exit code `1` and recorded the compression error.
 
-## 10. Skills Demonstrated
+## 10. Key Engineering Takeaways & Troubleshooting
 
-- Linux command-line administration.
-- Bash scripting and automation.
-- File and directory management.
-- Backup and recovery fundamentals.
-- Error handling.
-- Logging and monitoring.
-- Archive integrity verification.
-- Basic DevOps practices.
+- Exit Code Validation: Verified that tar failures don't fail silently by explicitly catching non-zero exit codes, logging the failure, and removing partial .tar.gz files so corrupted archives aren't mistaken for valid backups.
+- Retention Policy Automation: Used find with -mtime to enforce a 7-day retention window, preventing old archives from filling up local disk space over time.
+- Safe Path Handling: Quoted file path variables (such as "$LATEST_BACKUP") to prevent word-splitting errors if directory or file names contain spaces
 
-## 11. Conclusion
 
-The Auto Backup project demonstrates how Bash scripting can automate routine system administration tasks. It provides a practical foundation for understanding backup automation, file management, logging, error handling, and data protection on Linux systems.
+## 11. Future Improvements
+
+- Cron Scheduling: Configure a crontab entry to run backup.sh automatically every night at 2:00 AM without manual intervention.
+- Off-Site Cloud Storage (AWS S3): Integrate the AWS CLI (aws s3 cp) to sync verified local archives to an Amazon S3 bucket for off-site disaster recovery.
+- Failure Notifications: Connect the error-handling block to a webhook (Telegram or Slack) to send instant alerts if a backup or integrity check fails.
